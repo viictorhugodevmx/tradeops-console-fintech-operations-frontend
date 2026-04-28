@@ -3,12 +3,15 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import {
+  AssignTradeRequestPayload,
   CreateTradeRequestPayload,
   CreateTradeRequestResponse,
+  ReviewCompliancePayload,
   TradeRequestDetailResponse,
   TradeRequestsListResponse,
   UpdateTradeRequestPayload,
   UpdateTradeRequestResponse,
+  UpdateTradeRequestStatusPayload,
 } from '../../shared/models/trade-request.models';
 import { TradeRequestActivityResponse } from '../../shared/models/activity.models';
 
@@ -43,6 +46,36 @@ export class TradeRequestsService {
   ): Observable<UpdateTradeRequestResponse> {
     return this.http.patch<UpdateTradeRequestResponse>(
       `${this.apiUrl}/trade-requests/${id}`,
+      payload
+    );
+  }
+
+  updateTradeRequestStatus(
+    id: string,
+    payload: UpdateTradeRequestStatusPayload
+  ): Observable<UpdateTradeRequestResponse> {
+    return this.http.patch<UpdateTradeRequestResponse>(
+      `${this.apiUrl}/trade-requests/${id}/status`,
+      payload
+    );
+  }
+
+  assignTradeRequest(
+    id: string,
+    payload: AssignTradeRequestPayload
+  ): Observable<UpdateTradeRequestResponse> {
+    return this.http.patch<UpdateTradeRequestResponse>(
+      `${this.apiUrl}/trade-requests/${id}/assign`,
+      payload
+    );
+  }
+
+  reviewTradeRequestCompliance(
+    id: string,
+    payload: ReviewCompliancePayload
+  ): Observable<UpdateTradeRequestResponse> {
+    return this.http.patch<UpdateTradeRequestResponse>(
+      `${this.apiUrl}/trade-requests/${id}/compliance`,
       payload
     );
   }

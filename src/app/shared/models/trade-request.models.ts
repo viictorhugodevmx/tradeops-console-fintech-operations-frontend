@@ -38,6 +38,19 @@ export interface UpdateTradeRequestPayload {
   notes?: string;
 }
 
+export interface UpdateTradeRequestStatusPayload {
+  status: string;
+}
+
+export interface AssignTradeRequestPayload {
+  assignedTo: string;
+}
+
+export interface ReviewCompliancePayload {
+  complianceStatus: string;
+  notes?: string;
+}
+
 export interface TradeRequestsListResponse {
   success: boolean;
   message: string;

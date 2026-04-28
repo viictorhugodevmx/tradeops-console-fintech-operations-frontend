@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { LoginPayload, LoginResponse, AuthUser, MeResponse } from '../../shared/models/auth.models';
+import { UsersListResponse } from '../../shared/models/user.models';
 
 const TOKEN_KEY = 'tradeops_token';
 const USER_KEY = 'tradeops_user';
@@ -35,6 +36,10 @@ export class AuthService {
 
   getMe(): Observable<MeResponse> {
     return this.http.get<MeResponse>(`${this.apiUrl}/auth/me`);
+  }
+
+  getUsers(): Observable<UsersListResponse> {
+    return this.http.get<UsersListResponse>(`${this.apiUrl}/users`);
   }
 
   restoreSession(): Observable<AuthUser | null> {

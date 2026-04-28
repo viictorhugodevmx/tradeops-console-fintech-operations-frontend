@@ -4,12 +4,98 @@
       ← Back to list
     </a>
 
-    @if (tradeRequest()) {
-      <button type="button" class="trade-request-detail__edit-button" (click)="openEditPanel()">
-        Edit Request
-      </button>
-    }
+    <div class="trade-request-detail__top-actions">
+      @if (tradeRequest()) {
+        <button type="button" class="trade-request-detail__secondary-button" (click)="openActionsPanel()">
+          Workflow Actions
+        </button>
+
+        <button type="button" class="trade-request-detail__edit-button" (click)="openEditPanel()">
+          Edit Request
+        </button>
+      }
+    </div>
   </div>
+
+  @if (isActionsOpen()) {
+    <section class="trade-request-detail__edit-panel">
+      <div class="trade-request-detail__edit-header">
+        <div>
+          <h3>Workflow Actions</h3>
+          <p>Execute status, assignment and compliance actions.</p>
+        </div>
+
+        <button
+          type="button"
+          class="trade-request-detail__secondary"
+          (click)="closeActionsPanel()">
+          Close
+        </button>
+      </div>
+
+      <div class="trade-request-detail__actions-grid">
+        <form class="trade-request-detail__action-card" [formGroup]="statusForm" (ngSubmit)="onStatusSubmit()">
+          <h4>Update Status</h4>
+
+          <label for="status">Status</label>
+          <select id="status" formControlName="status">
+            <option value="pending">Pending</option>
+            <option value="assigned">Assigned</option>
+            <option value="in_review">In Review</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+          </select>
+
+          <button type="submit" [disabled]="isActionSubmitting()">
+            {{ isActionSubmitting() ? 'Saving...' : 'Apply Status' }}
+          </button>
+        </form>
+
+        <form class="trade-request-detail__action-card" [formGroup]="assignForm" (ngSubmit)="onAssignSubmit()">
+          <h4>Assign Operator</h4>
+
+          <label for="assignedTo">Operator</label>
+          <select id="assignedTo" formControlName="assignedTo">
+            <option value="">Select operator</option>
+
+            @for (operator of operators(); track (operator._id || operator.id || operator.email)) {
+              <option [value]="operator._id || operator.id">
+                {{ operator.name }}
+              </option>
+            }
+          </select>
+
+          <button type="submit" [disabled]="isActionSubmitting()">
+            {{ isActionSubmitting() ? 'Saving...' : 'Assign Operator' }}
+          </button>
+        </form>
+
+        <form class="trade-request-detail__action-card" [formGroup]="complianceForm" (ngSubmit)="onComplianceSubmit()">
+          <h4>Compliance Review</h4>
+
+          <label for="complianceStatus">Compliance Result</label>
+          <select id="complianceStatus" formControlName="complianceStatus">
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+            <option value="needs_info">Needs Info</option>
+          </select>
+
+          <label for="complianceNotes">Notes</label>
+          <textarea id="complianceNotes" rows="3" formControlName="notes"></textarea>
+
+          <button type="submit" [disabled]="isActionSubmitting()">
+            {{ isActionSubmitting() ? 'Saving...' : 'Apply Compliance' }}
+          </button>
+        </form>
+      </div>
+
+      @if (actionErrorMessage()) {
+        <div class="trade-request-detail__form-alert">
+          {{ actionErrorMessage() }}
+        </div>
+      }
+    </section>
+  }
 
   @if (isEditOpen()) {
     <section class="trade-request-detail__edit-panel">
@@ -34,7 +120,6 @@
         <div class="trade-request-detail__field">
           <label for="clientName">Client Name</label>
           <input id="clientName" type="text" formControlName="clientName" />
-
           @if (editForm.controls.clientName.touched && editForm.controls.clientName.invalid) {
             <small>Client name is required.</small>
           }
@@ -52,7 +137,6 @@
         <div class="trade-request-detail__field">
           <label for="instrument">Instrument</label>
           <input id="instrument" type="text" formControlName="instrument" />
-
           @if (editForm.controls.instrument.touched && editForm.controls.instrument.invalid) {
             <small>Instrument is required.</small>
           }
@@ -61,7 +145,6 @@
         <div class="trade-request-detail__field">
           <label for="amount">Amount</label>
           <input id="amount" type="number" formControlName="amount" />
-
           @if (editForm.controls.amount.touched && editForm.controls.amount.invalid) {
             <small>Amount must be greater than 0.</small>
           }
@@ -145,23 +228,19 @@
 
       <article class="trade-request-detail__card">
         <h3>Operation Details</h3>
-
         <div class="trade-request-detail__details">
           <div>
             <span>Operation Type</span>
             <strong>{{ tradeRequest()?.operationType | titlecase }}</strong>
           </div>
-
           <div>
             <span>Instrument</span>
             <strong>{{ tradeRequest()?.instrument }}</strong>
           </div>
-
           <div>
             <span>Amount</span>
             <strong>{{ tradeRequest()?.amount | currency:tradeRequest()?.currency:'symbol':'1.0-0' }}</strong>
           </div>
-
           <div>
             <span>Created At</span>
             <strong>{{ tradeRequest()?.createdAt | date:'medium' }}</strong>
@@ -171,13 +250,11 @@
 
       <article class="trade-request-detail__card">
         <h3>Ownership</h3>
-
         <div class="trade-request-detail__details">
           <div>
             <span>Created By</span>
             <strong>{{ tradeRequest()?.createdBy?.name }}</strong>
           </div>
-
           <div>
             <span>Assigned To</span>
             <strong>{{ tradeRequest()?.assignedTo?.name || 'Not assigned' }}</strong>

@@ -11,6 +11,12 @@
   gap: 16px;
 }
 
+.trade-request-detail__top-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .trade-request-detail__back {
   text-decoration: none;
   color: #1d4ed8;
@@ -18,6 +24,8 @@
 }
 
 .trade-request-detail__edit-button,
+.trade-request-detail__secondary-button,
+.trade-request-detail__action-card button,
 .trade-request-detail__form-actions button,
 .trade-request-detail__secondary {
   height: 42px;
@@ -28,6 +36,10 @@
   color: #fff;
   font-weight: 700;
   cursor: pointer;
+}
+
+.trade-request-detail__secondary-button {
+  background: #0f172a;
 }
 
 .trade-request-detail__secondary {
@@ -60,10 +72,45 @@
   color: #64748b;
 }
 
+.trade-request-detail__actions-grid,
 .trade-request-detail__form {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
+}
+
+.trade-request-detail__action-card {
+  background: #f8fafc;
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.trade-request-detail__action-card h4 {
+  margin: 0 0 4px;
+  color: #0f172a;
+}
+
+.trade-request-detail__action-card label,
+.trade-request-detail__field label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.trade-request-detail__action-card select,
+.trade-request-detail__action-card textarea,
+.trade-request-detail__field input,
+.trade-request-detail__field select,
+.trade-request-detail__field textarea {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font: inherit;
+  outline: none;
 }
 
 .trade-request-detail__field {
@@ -76,27 +123,12 @@
   grid-column: 1 / -1;
 }
 
-.trade-request-detail__field label {
-  font-size: 14px;
-  font-weight: 700;
-  color: #334155;
-}
-
-.trade-request-detail__field input,
-.trade-request-detail__field select,
-.trade-request-detail__field textarea {
-  width: 100%;
-  border: 1px solid #cbd5e1;
-  border-radius: 12px;
-  padding: 12px 14px;
-  font: inherit;
-  outline: none;
-}
-
 .trade-request-detail__field textarea {
   resize: vertical;
 }
 
+.trade-request-detail__action-card select:focus,
+.trade-request-detail__action-card textarea:focus,
 .trade-request-detail__field input:focus,
 .trade-request-detail__field select:focus,
 .trade-request-detail__field textarea:focus {
@@ -110,7 +142,7 @@
 }
 
 .trade-request-detail__form-alert {
-  grid-column: 1 / -1;
+  margin-top: 18px;
   padding: 12px 14px;
   border-radius: 12px;
   background: #fee2e2;
@@ -125,7 +157,8 @@
   gap: 12px;
 }
 
-.trade-request-detail__form-actions button:disabled {
+.trade-request-detail__form-actions button:disabled,
+.trade-request-detail__action-card button:disabled {
   opacity: 0.7;
   cursor: not-allowed;
 }
@@ -273,12 +306,14 @@
 
 @media (max-width: 900px) {
   .trade-request-detail__top,
+  .trade-request-detail__top-actions,
   .trade-request-detail__edit-header,
   .trade-request-detail__form-actions {
     flex-direction: column;
     align-items: flex-start;
   }
 
+  .trade-request-detail__actions-grid,
   .trade-request-detail__form,
   .trade-request-detail__grid {
     grid-template-columns: 1fr;
