@@ -1,0 +1,57 @@
+<div class="login-page">
+  <div class="login-page__panel">
+    <div class="login-page__intro">
+      <p class="login-page__eyebrow">TradeOps Console</p>
+      <h1>Welcome back</h1>
+      <p class="login-page__subtitle">
+        Internal fintech operations platform for trade request management,
+        compliance review and operational monitoring.
+      </p>
+    </div>
+
+    <form class="login-form" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="login-form__field">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          placeholder="you@tradeops.com"
+          formControlName="email" />
+
+        @if (loginForm.controls.email.touched && loginForm.controls.email.invalid) {
+          <small class="login-form__error">Enter a valid email.</small>
+        }
+      </div>
+
+      <div class="login-form__field">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          placeholder="••••••••"
+          formControlName="password" />
+
+        @if (loginForm.controls.password.touched && loginForm.controls.password.invalid) {
+          <small class="login-form__error">Password must be at least 6 characters.</small>
+        }
+      </div>
+
+      @if (errorMessage()) {
+        <div class="login-form__alert">
+          {{ errorMessage() }}
+        </div>
+      }
+
+      <button
+        type="submit"
+        class="login-form__submit"
+        [disabled]="isSubmitting()">
+        {{ isSubmitting() ? 'Signing in...' : 'Sign in' }}
+      </button>
+    </form>
+
+    <div class="login-page__hint">
+      Demo users available from backend seed
+    </div>
+  </div>
+</div>

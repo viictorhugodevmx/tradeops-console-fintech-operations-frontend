@@ -1,0 +1,208 @@
+.trade-requests-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.trade-requests-list__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.trade-requests-list__header h2 {
+  margin: 0 0 6px;
+  color: #0f172a;
+}
+
+.trade-requests-list__header p {
+  margin: 0;
+  color: #64748b;
+}
+
+.trade-requests-list__header-actions,
+.trade-requests-list__form-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.trade-requests-list__header button,
+.trade-requests-list__state button,
+.trade-requests-list__form-actions button,
+.trade-requests-list__close {
+  height: 42px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: #1d4ed8;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.trade-requests-list__secondary,
+.trade-requests-list__close {
+  background: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+.trade-requests-list__create-panel {
+  background: #fff;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+.trade-requests-list__create-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.trade-requests-list__create-header h3 {
+  margin: 0 0 6px;
+  color: #0f172a;
+}
+
+.trade-requests-list__create-header p {
+  margin: 0;
+  color: #64748b;
+}
+
+.trade-requests-list__form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.trade-requests-list__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trade-requests-list__field--full {
+  grid-column: 1 / -1;
+}
+
+.trade-requests-list__field label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.trade-requests-list__field input,
+.trade-requests-list__field select,
+.trade-requests-list__field textarea {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font: inherit;
+  outline: none;
+}
+
+.trade-requests-list__field textarea {
+  resize: vertical;
+}
+
+.trade-requests-list__field input:focus,
+.trade-requests-list__field select:focus,
+.trade-requests-list__field textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+.trade-requests-list__field small {
+  color: #dc2626;
+  font-size: 12px;
+}
+
+.trade-requests-list__form-alert {
+  grid-column: 1 / -1;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fee2e2;
+  color: #991b1b;
+  font-size: 13px;
+}
+
+.trade-requests-list__form-actions {
+  grid-column: 1 / -1;
+  justify-content: flex-end;
+}
+
+.trade-requests-list__form-actions button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.trade-requests-list__table {
+  background: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+.trade-requests-list__row {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr 1fr 1fr;
+  gap: 16px;
+  padding: 16px 18px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.trade-requests-list__row:last-child {
+  border-bottom: 0;
+}
+
+.trade-requests-list__row--head {
+  background: #f8fafc;
+  font-weight: 700;
+  color: #334155;
+}
+
+.trade-requests-list__row--link {
+  text-decoration: none;
+  color: #475569;
+  transition: background-color 0.2s ease;
+}
+
+.trade-requests-list__row--link:hover {
+  background: #f8fafc;
+}
+
+.trade-requests-list__state {
+  background: #fff;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  color: #475569;
+}
+
+.trade-requests-list__state--error {
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.trade-requests-list__state button {
+  margin-top: 12px;
+}
+
+@media (max-width: 900px) {
+  .trade-requests-list__header,
+  .trade-requests-list__create-header,
+  .trade-requests-list__form-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .trade-requests-list__form,
+  .trade-requests-list__row {
+    grid-template-columns: 1fr;
+  }
+}

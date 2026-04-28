@@ -1,0 +1,230 @@
+<section class="trade-request-detail">
+  <div class="trade-request-detail__top">
+    <a routerLink="/trade-requests" class="trade-request-detail__back">
+      ← Back to list
+    </a>
+
+    @if (tradeRequest()) {
+      <button type="button" class="trade-request-detail__edit-button" (click)="openEditPanel()">
+        Edit Request
+      </button>
+    }
+  </div>
+
+  @if (isEditOpen()) {
+    <section class="trade-request-detail__edit-panel">
+      <div class="trade-request-detail__edit-header">
+        <div>
+          <h3>Edit Trade Request</h3>
+          <p>Update editable trade request fields.</p>
+        </div>
+
+        <button
+          type="button"
+          class="trade-request-detail__secondary"
+          (click)="closeEditPanel()">
+          Close
+        </button>
+      </div>
+
+      <form
+        class="trade-request-detail__form"
+        [formGroup]="editForm"
+        (ngSubmit)="onEditSubmit()">
+        <div class="trade-request-detail__field">
+          <label for="clientName">Client Name</label>
+          <input id="clientName" type="text" formControlName="clientName" />
+
+          @if (editForm.controls.clientName.touched && editForm.controls.clientName.invalid) {
+            <small>Client name is required.</small>
+          }
+        </div>
+
+        <div class="trade-request-detail__field">
+          <label for="operationType">Operation Type</label>
+          <select id="operationType" formControlName="operationType">
+            <option value="buy">Buy</option>
+            <option value="sell">Sell</option>
+            <option value="transfer">Transfer</option>
+          </select>
+        </div>
+
+        <div class="trade-request-detail__field">
+          <label for="instrument">Instrument</label>
+          <input id="instrument" type="text" formControlName="instrument" />
+
+          @if (editForm.controls.instrument.touched && editForm.controls.instrument.invalid) {
+            <small>Instrument is required.</small>
+          }
+        </div>
+
+        <div class="trade-request-detail__field">
+          <label for="amount">Amount</label>
+          <input id="amount" type="number" formControlName="amount" />
+
+          @if (editForm.controls.amount.touched && editForm.controls.amount.invalid) {
+            <small>Amount must be greater than 0.</small>
+          }
+        </div>
+
+        <div class="trade-request-detail__field">
+          <label for="currency">Currency</label>
+          <input id="currency" type="text" formControlName="currency" />
+        </div>
+
+        <div class="trade-request-detail__field">
+          <label for="priority">Priority</label>
+          <select id="priority" formControlName="priority">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+
+        <div class="trade-request-detail__field trade-request-detail__field--full">
+          <label for="notes">Notes</label>
+          <textarea id="notes" rows="4" formControlName="notes"></textarea>
+        </div>
+
+        @if (updateErrorMessage()) {
+          <div class="trade-request-detail__form-alert">
+            {{ updateErrorMessage() }}
+          </div>
+        }
+
+        <div class="trade-request-detail__form-actions">
+          <button
+            type="button"
+            class="trade-request-detail__secondary"
+            (click)="closeEditPanel()">
+            Cancel
+          </button>
+
+          <button type="submit" [disabled]="isSubmitting()">
+            {{ isSubmitting() ? 'Saving...' : 'Save Changes' }}
+          </button>
+        </div>
+      </form>
+    </section>
+  }
+
+  @if (isLoading()) {
+    <div class="trade-request-detail__state">
+      <p>Loading trade request detail...</p>
+    </div>
+  } @else if (errorMessage()) {
+    <div class="trade-request-detail__state trade-request-detail__state--error">
+      <p>{{ errorMessage() }}</p>
+    </div>
+  } @else if (tradeRequest()) {
+    <div class="trade-request-detail__grid">
+      <article class="trade-request-detail__card trade-request-detail__card--hero">
+        <div class="trade-request-detail__hero-main">
+          <span class="trade-request-detail__label">Folio</span>
+          <h2>{{ tradeRequest()?.folio }}</h2>
+          <p>{{ tradeRequest()?.clientName }}</p>
+        </div>
+
+        <div class="trade-request-detail__hero-meta">
+          <div>
+            <span>Status</span>
+            <strong>{{ tradeRequest()?.status | titlecase }}</strong>
+          </div>
+
+          <div>
+            <span>Compliance</span>
+            <strong>{{ tradeRequest()?.complianceStatus | titlecase }}</strong>
+          </div>
+
+          <div>
+            <span>Priority</span>
+            <strong>{{ tradeRequest()?.priority | titlecase }}</strong>
+          </div>
+        </div>
+      </article>
+
+      <article class="trade-request-detail__card">
+        <h3>Operation Details</h3>
+
+        <div class="trade-request-detail__details">
+          <div>
+            <span>Operation Type</span>
+            <strong>{{ tradeRequest()?.operationType | titlecase }}</strong>
+          </div>
+
+          <div>
+            <span>Instrument</span>
+            <strong>{{ tradeRequest()?.instrument }}</strong>
+          </div>
+
+          <div>
+            <span>Amount</span>
+            <strong>{{ tradeRequest()?.amount | currency:tradeRequest()?.currency:'symbol':'1.0-0' }}</strong>
+          </div>
+
+          <div>
+            <span>Created At</span>
+            <strong>{{ tradeRequest()?.createdAt | date:'medium' }}</strong>
+          </div>
+        </div>
+      </article>
+
+      <article class="trade-request-detail__card">
+        <h3>Ownership</h3>
+
+        <div class="trade-request-detail__details">
+          <div>
+            <span>Created By</span>
+            <strong>{{ tradeRequest()?.createdBy?.name }}</strong>
+          </div>
+
+          <div>
+            <span>Assigned To</span>
+            <strong>{{ tradeRequest()?.assignedTo?.name || 'Not assigned' }}</strong>
+          </div>
+        </div>
+      </article>
+
+      <article class="trade-request-detail__card">
+        <h3>Notes</h3>
+        <p>{{ tradeRequest()?.notes || 'No notes available.' }}</p>
+      </article>
+
+      <article class="trade-request-detail__card trade-request-detail__card--timeline">
+        <h3>Activity Timeline</h3>
+
+        @if (isActivityLoading()) {
+          <div class="trade-request-detail__timeline-state">
+            <p>Loading activity...</p>
+          </div>
+        } @else if (activityErrorMessage()) {
+          <div class="trade-request-detail__timeline-state trade-request-detail__timeline-state--error">
+            <p>{{ activityErrorMessage() }}</p>
+          </div>
+        } @else if (!activity().length) {
+          <div class="trade-request-detail__timeline-state">
+            <p>No activity available for this trade request.</p>
+          </div>
+        } @else {
+          <div class="trade-request-detail__timeline">
+            @for (item of activity(); track item._id) {
+              <div class="trade-request-detail__timeline-item">
+                <div class="trade-request-detail__timeline-dot"></div>
+
+                <div class="trade-request-detail__timeline-content">
+                  <strong>{{ item.action | titlecase }}</strong>
+                  <p>{{ item.message }}</p>
+
+                  <div class="trade-request-detail__timeline-meta">
+                    <span>{{ item.userId?.name || 'Unknown user' }}</span>
+                    <span>{{ item.timestamp | date:'medium' }}</span>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </article>
+    </div>
+  }
+</section>

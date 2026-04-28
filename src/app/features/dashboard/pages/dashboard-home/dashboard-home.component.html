@@ -1,0 +1,88 @@
+<section class="dashboard-home">
+  <div class="dashboard-home__hero">
+    <div>
+      <h2>Operational Dashboard</h2>
+      <p>Live data from TradeOps backend summary endpoint.</p>
+    </div>
+
+    <button type="button" class="dashboard-home__refresh" (click)="loadSummary()">
+      Refresh
+    </button>
+  </div>
+
+  @if (isLoading()) {
+    <div class="dashboard-home__state">
+      <p>Loading dashboard summary...</p>
+    </div>
+  } @else if (errorMessage()) {
+    <div class="dashboard-home__state dashboard-home__state--error">
+      <p>{{ errorMessage() }}</p>
+      <button type="button" (click)="loadSummary()">Try again</button>
+    </div>
+  } @else if (summary()) {
+    <div class="dashboard-home__cards">
+      <article class="dashboard-home__card">
+        <span>Total Requests</span>
+        <strong>{{ summary()?.totals?.totalTradeRequests }}</strong>
+      </article>
+
+      <article class="dashboard-home__card">
+        <span>Total Amount</span>
+        <strong>{{ summary()?.totals?.totalAmount | currency:'USD':'symbol':'1.0-0' }}</strong>
+      </article>
+
+      <article class="dashboard-home__card">
+        <span>Pending</span>
+        <strong>{{ summary()?.byStatus?.pending }}</strong>
+      </article>
+
+      <article class="dashboard-home__card">
+        <span>In Review</span>
+        <strong>{{ summary()?.byStatus?.in_review }}</strong>
+      </article>
+
+      <article class="dashboard-home__card">
+        <span>Approved</span>
+        <strong>{{ summary()?.byStatus?.approved }}</strong>
+      </article>
+
+      <article class="dashboard-home__card">
+        <span>Needs Info</span>
+        <strong>{{ summary()?.byComplianceStatus?.needs_info }}</strong>
+      </article>
+    </div>
+
+    <section class="dashboard-home__panel">
+      <div class="dashboard-home__panel-header">
+        <h3>Recent Trade Requests</h3>
+        <a routerLink="/trade-requests">View all</a>
+      </div>
+
+      @if (summary()?.recentTradeRequests?.length) {
+        <div class="dashboard-home__table">
+          <div class="dashboard-home__table-row dashboard-home__table-row--head">
+            <span>Folio</span>
+            <span>Client</span>
+            <span>Status</span>
+            <span>Amount</span>
+          </div>
+
+          @for (item of summary()?.recentTradeRequests; track item._id) {
+            <a
+              class="dashboard-home__table-row dashboard-home__table-row--link"
+              [routerLink]="['/trade-requests', item._id]">
+              <span>{{ item.folio }}</span>
+              <span>{{ item.clientName }}</span>
+              <span>{{ item.status | titlecase }}</span>
+              <span>{{ item.amount | currency:item.currency:'symbol':'1.0-0' }}</span>
+            </a>
+          }
+        </div>
+      } @else {
+        <div class="dashboard-home__empty">
+          <p>No recent trade requests available.</p>
+        </div>
+      }
+    </section>
+  }
+</section>

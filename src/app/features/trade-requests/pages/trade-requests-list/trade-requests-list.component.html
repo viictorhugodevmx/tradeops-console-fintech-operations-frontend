@@ -1,0 +1,150 @@
+<section class="trade-requests-list">
+  <div class="trade-requests-list__header">
+    <div>
+      <h2>Trade Requests</h2>
+      <p>Live list from backend trade requests endpoint.</p>
+    </div>
+
+    <div class="trade-requests-list__header-actions">
+      <button type="button" class="trade-requests-list__secondary" (click)="loadTradeRequests()">
+        Refresh
+      </button>
+
+      <button type="button" (click)="openCreatePanel()">New Request</button>
+    </div>
+  </div>
+
+  @if (isCreateOpen()) {
+    <section class="trade-requests-list__create-panel">
+      <div class="trade-requests-list__create-header">
+        <div>
+          <h3>Create Trade Request</h3>
+          <p>Submit a new trade request to the backend.</p>
+        </div>
+
+        <button
+          type="button"
+          class="trade-requests-list__close"
+          (click)="closeCreatePanel()">
+          Close
+        </button>
+      </div>
+
+      <form
+        class="trade-requests-list__form"
+        [formGroup]="createForm"
+        (ngSubmit)="onCreateSubmit()">
+        <div class="trade-requests-list__field">
+          <label for="clientName">Client Name</label>
+          <input id="clientName" type="text" formControlName="clientName" />
+
+          @if (createForm.controls.clientName.touched && createForm.controls.clientName.invalid) {
+            <small>Client name is required.</small>
+          }
+        </div>
+
+        <div class="trade-requests-list__field">
+          <label for="operationType">Operation Type</label>
+          <select id="operationType" formControlName="operationType">
+            <option value="buy">Buy</option>
+            <option value="sell">Sell</option>
+            <option value="transfer">Transfer</option>
+          </select>
+        </div>
+
+        <div class="trade-requests-list__field">
+          <label for="instrument">Instrument</label>
+          <input id="instrument" type="text" formControlName="instrument" />
+
+          @if (createForm.controls.instrument.touched && createForm.controls.instrument.invalid) {
+            <small>Instrument is required.</small>
+          }
+        </div>
+
+        <div class="trade-requests-list__field">
+          <label for="amount">Amount</label>
+          <input id="amount" type="number" formControlName="amount" />
+
+          @if (createForm.controls.amount.touched && createForm.controls.amount.invalid) {
+            <small>Amount must be greater than 0.</small>
+          }
+        </div>
+
+        <div class="trade-requests-list__field">
+          <label for="currency">Currency</label>
+          <input id="currency" type="text" formControlName="currency" />
+        </div>
+
+        <div class="trade-requests-list__field">
+          <label for="priority">Priority</label>
+          <select id="priority" formControlName="priority">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+
+        <div class="trade-requests-list__field trade-requests-list__field--full">
+          <label for="notes">Notes</label>
+          <textarea id="notes" rows="4" formControlName="notes"></textarea>
+        </div>
+
+        @if (createErrorMessage()) {
+          <div class="trade-requests-list__form-alert">
+            {{ createErrorMessage() }}
+          </div>
+        }
+
+        <div class="trade-requests-list__form-actions">
+          <button
+            type="button"
+            class="trade-requests-list__secondary"
+            (click)="closeCreatePanel()">
+            Cancel
+          </button>
+
+          <button type="submit" [disabled]="isSubmitting()">
+            {{ isSubmitting() ? 'Creating...' : 'Create Request' }}
+          </button>
+        </div>
+      </form>
+    </section>
+  }
+
+  @if (isLoading()) {
+    <div class="trade-requests-list__state">
+      <p>Loading trade requests...</p>
+    </div>
+  } @else if (errorMessage()) {
+    <div class="trade-requests-list__state trade-requests-list__state--error">
+      <p>{{ errorMessage() }}</p>
+      <button type="button" (click)="loadTradeRequests()">Try again</button>
+    </div>
+  } @else if (!tradeRequests().length) {
+    <div class="trade-requests-list__state">
+      <p>No trade requests found.</p>
+    </div>
+  } @else {
+    <div class="trade-requests-list__table">
+      <div class="trade-requests-list__row trade-requests-list__row--head">
+        <span>Folio</span>
+        <span>Client</span>
+        <span>Status</span>
+        <span>Amount</span>
+        <span>Created</span>
+      </div>
+
+      @for (item of tradeRequests(); track item._id) {
+        <a
+          class="trade-requests-list__row trade-requests-list__row--link"
+          [routerLink]="['/trade-requests', item._id]">
+          <span>{{ item.folio }}</span>
+          <span>{{ item.clientName }}</span>
+          <span>{{ item.status | titlecase }}</span>
+          <span>{{ item.amount | currency:item.currency:'symbol':'1.0-0' }}</span>
+          <span>{{ item.createdAt | date:'mediumDate' }}</span>
+        </a>
+      }
+    </div>
+  }
+</section>

@@ -1,0 +1,48 @@
+<div class="app-shell">
+  <aside class="app-shell__sidebar">
+    <div class="app-shell__brand">
+      <h2>TradeOps</h2>
+      <p>Operations Lab</p>
+    </div>
+
+    <nav class="app-shell__nav">
+      <a
+        routerLink="/dashboard"
+        routerLinkActive="active"
+        class="app-shell__link">
+        Dashboard
+      </a>
+
+      <a
+        routerLink="/trade-requests"
+        routerLinkActive="active"
+        class="app-shell__link">
+        Trade Requests
+      </a>
+    </nav>
+  </aside>
+
+  <div class="app-shell__main">
+    <header class="app-shell__header">
+      <div>
+        <h1>TradeOps Console</h1>
+        <p>Angular Fintech Operations Lab</p>
+      </div>
+
+      <div class="app-shell__actions">
+        <div class="app-shell__user">
+          <span>Signed in as</span>
+          <strong>{{ userName() }}</strong>
+        </div>
+
+        <button type="button" class="app-shell__logout" (click)="onLogout()">
+          Logout
+        </button>
+      </div>
+    </header>
+
+    <main class="app-shell__content">
+      <router-outlet />
+    </main>
+  </div>
+</div>
